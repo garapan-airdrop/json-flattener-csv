@@ -16,6 +16,7 @@
 import { readdirSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 
 const NEEDS_QUOTE = /[",\n\r]/;
+const isArray = Array.isArray;
 
 function quote(field) {
   return NEEDS_QUOTE.test(field)
@@ -31,7 +32,7 @@ function walk(obj, prefix, row, columns) {
   for (const key in obj) {
     const value = obj[key];
     const name = prefix === "" ? key : prefix + "." + key;
-    if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+    if (value !== null && typeof value === "object" && !isArray(value)) {
       walk(value, name, row, columns);
     } else {
       columns[name] = 1;
